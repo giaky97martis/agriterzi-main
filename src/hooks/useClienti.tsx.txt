@@ -1,0 +1,15 @@
+import { useQuery } from '@tanstack/react-query';
+import api from '../services/api';
+
+export const useClienti = () => {
+  return useQuery({
+    queryKey: ['clienti'],
+    queryFn: async () => {
+      console.log('🔄 Chiamando /clienti...');
+      const response = await api.get('/clienti');
+      console.log('✅ CLIENTI:', response.data);
+      return response.data;
+    },
+    retry: 1,
+  });
+};
